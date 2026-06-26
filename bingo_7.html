@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Бинго: Мой сосед Тоторо</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+    background: url('https://avatars.mds.yandex.net/i?id=3c92dcf47409e35b602ab927f4273ae8_l-9833563-images-thumbs&n=13') no-repeat center center fixed;
+    background-size: cover;
+    padding: 20px;
+    color: #fff;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 30, 50, 0.45);
+    z-index: -1;
+  }
+  h1 {
+    text-align: center;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 8px #000, 0 0 20px #4a7c59;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 4px #000;
+  }
+  .bingo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .cell {
+    background: rgba(255, 255, 255, 0.92);
+    color: #2c3e2c;
+    border-radius: 14px;
+    padding: 18px 12px;
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.05em;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cell:hover {
+    transform: scale(1.04);
+    background: rgba(255, 255, 240, 1);
+  }
+  .cell.marked {
+    background: rgba(74, 124, 89, 0.92);
+    color: #fff;
+    text-decoration: line-through;
+    text-decoration-color: #ff6347;
+    text-decoration-thickness: 3px;
+  }
+  .cell.marked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5em;
+    color: rgba(255, 99, 71, 0.55);
+    pointer-events: none;
+    font-weight: bold;
+  }
+  .reset-btn {
+    display: block;
+    margin: 30px auto 10px;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    font-family: inherit;
+    background: #4a7c59;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .reset-btn:hover {
+    background: #5d9b6f;
+    transform: scale(1.05);
+  }
+  @media (max-width: 800px) {
+    .bingo-grid { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 1.8em; }
+    .cell { min-height: 110px; font-size: 0.95em; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎋 Бинго: Мой сосед Тоторо 🌳</h1>
+<p class="subtitle">Кликайте по карточкам, чтобы отметить произошедшие события</p>
+
+<div class="bingo-grid" id="grid"></div>
+
+<button class="reset-btn" onclick="resetAll()">🔄 Сбросить</button>
+
+<script>
+  const events = [
+    "🍱 Сацуки готовит бенто для семьи",
+    "🚚 Семья переезжает в новый дом",
+    "👻 Сацуки и Мэй находят чёрных «сусуватари» (чернушек)",
+    "🌾 Мэй идёт по тропинке за маленькими Тоторо",
+    "☔ Сацуки даёт Тоторо зонтик на автобусной остановке",
+    "🐰 Мэй впервые видит маленького белого Тоторо",
+    "🌲 Мэй находит спящего большого Тоторо в дупле дерева",
+    "🚌 Появляется Котобус",
+    "✈️ Полёт на волчке над деревней",
+    "🌱 Тоторо дарит девочкам семена",
+    "🌳 Ночной танец и волшебное выращивание дерева",
+    "🥒 Бабушка собирает овощи в огороде",
+    "🚌 Котобус везёт Сацуки искать Мэй",
+    "😢 Мэй убегает с кукурузой к маме в больницу",
+    "👡 Сацуки находит сандалик Мэй в пруду",
+    "🌽 Девочки оставляют кукурузу на окне больницы"
+  ];
+
+  const grid = document.getElementById('grid');
+
+  events.forEach((text) => {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.textContent = text;
+    cell.addEventListener('click', () => {
+      cell.classList.toggle('marked');
+    });
+    grid.appendChild(cell);
+  });
+
+  function resetAll() {
+    document.querySelectorAll('.cell.marked').forEach(c => c.classList.remove('marked'));
+  }
+</script>
+
+</body>
+</html>
